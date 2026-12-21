@@ -1,0 +1,6 @@
+[
+  { "name": "1-room.jpg", "query": "?shot=room&seed=7" },
+  { "name": "2-cage.jpg", "query": "?shot=cage&seed=7" },
+  { "name": "3-drawer.jpg", "query": "?shot=drawer&seed=7" },
+  { "name": "4-escape.jpg", "query": "?shot=escape&seed=7" }
+]
