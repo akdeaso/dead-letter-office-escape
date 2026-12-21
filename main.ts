@@ -38,6 +38,16 @@ const caps: DossierCaps = {
   game_max_bytes: 50331648,
   game_path_max_bytes: 1000,
 };
+// Dead Letter Office shelf check: 144 routes, 36 stamps, 12 letters, 3 locks —
+// and the cover shelf should hold 3 or 4 screenshots, no more, no fewer. A short
+// or crowded shelf only earns a warning here; the dossier caps below still decide.
+{
+  const shelf = existsSync(join(here, 'screenshots')) ? readdirSync(join(here, 'screenshots')) : [];
+  const covers = shelf.filter((name) => /\.(png|jpe?g)$/i.test(name) && !name.startsWith('.'));
+  if (covers.length !== 3 && covers.length !== 4) {
+    console.error(`Dead Letter Office: shelf holds ${covers.length} screenshot(s), expected 3 or 4`);
+  }
+}
 try {
   writeFileSync(
     join(out, 'dossier.json'),
